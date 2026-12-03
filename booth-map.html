@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ブース配置図 | V TWINガレージマーケット</title>
+<meta name="description" content="V TWINガレージマーケットのブース配置図です。A区画・B区画・C区画の出店者と出店日をご案内します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rounded+Mplus+1c:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/booth-map.css">
+<link rel="icon" type="image/jpeg" href="images/S__105259014.jpg">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo"><img src="images/S__105259014.jpg" alt="V TWINガレージマーケット"></a>
+    <button class="nav-toggle" id="navToggle" aria-label="メニューを開く" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav">
+      <a href="index.html#about">イベントについて</a>
+      <a href="index.html#schedule">開催スケジュール</a>
+      <a href="booth-map.html">ブース配置図</a>
+      <a href="index.html#vendor">出店案内</a>
+      <a href="index.html#access">アクセス</a>
+      <a href="#contact" class="nav-cta">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="section booth-map-page">
+    <h1 class="section-title">ブース配置図</h1>
+    <p class="section-lead">
+      2026年12月19日(土)・20日(日) 10:00〜16:00<br>
+      会場は A・B・C の3区画に分かれています。出店日は各ブースのマークでご確認ください。<br>
+      下線付きの店名をタップすると、V TWIN cafe のInstagramで店舗紹介を見られます。
+    </p>
+
+    <div class="map-legend">
+      <span class="legend-item"><span class="zone-dot zone-a"></span>A区画</span>
+      <span class="legend-item"><span class="zone-dot zone-b"></span>B区画</span>
+      <span class="legend-item"><span class="zone-dot zone-c"></span>C区画</span>
+      <span class="legend-item"><span class="day-chip day-19">19日</span>19日(土)のみ</span>
+      <span class="legend-item"><span class="day-chip day-20">20日</span>20日(日)のみ</span>
+      <span class="legend-item"><span class="day-chip day-both">両日</span>19日・20日</span>
+    </div>
+
+    <p class="map-scroll-hint">← 横にスクロールできます →</p>
+    <div class="map-scroll">
+      <div class="booth-map" id="boothMap">
+        <div class="map-road" aria-label="国道166号線">
+          <span class="road-name">国道166号線</span>
+        </div>
+        <div class="map-station" aria-label="道の駅飯高駅">
+          <span class="station-name">道の駅<br>飯高駅</span>
+        </div>
+        <div class="map-aisle">通路</div>
+      </div>
+    </div>
+
+    <div class="zone-lists" id="zoneLists"></div>
+
+    <p class="map-note">※出店者・出店日は変更になる場合があります。最新情報はLINE公式アカウントでお知らせします。</p>
+
+    <div class="map-back">
+      <a href="index.html" class="btn btn-primary">トップページへ戻る</a>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact" class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-logo">V TWINガレージマーケット</p>
+    <p class="footer-text">お問い合わせ・出店お申し込みはLINE公式アカウントよりお気軽にどうぞ。</p>
+    <a href="https://line.me/R/ti/p/%40019tayoi" class="btn btn-line" target="_blank" rel="noopener">LINEで問い合わせる</a>
+    <p class="footer-copy">&copy; <span id="year"></span> V TWINガレージマーケット</p>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script src="js/booth-map.js"></script>
+</body>
+</html>
