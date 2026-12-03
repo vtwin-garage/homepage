@@ -78,6 +78,9 @@ const ZONES = [
 
 const DAY_LABEL = { '19': '19日', '20': '20日', both: '両日' };
 
+// スマホでは図を時計回りに90°回すので、上段のA区画が右端・下段のC区画が左端になる
+const MOBILE_COLUMN = { 1: 4, 3: 2, 4: 1 };
+
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -108,6 +111,7 @@ const lists = document.getElementById('zoneLists');
 ZONES.forEach((zone) => {
   const zoneLabel = el('div', `zone-label zone-${zone.id}`, zone.label);
   zoneLabel.style.setProperty('--zone-pos', zone.row);
+  zoneLabel.style.setProperty('--zone-pos-m', MOBILE_COLUMN[zone.row]);
   zoneLabel.style.setProperty('--booth-pos', 1);
   map.appendChild(zoneLabel);
 
@@ -119,6 +123,7 @@ ZONES.forEach((zone) => {
     const id = `${zone.id.toUpperCase()}-${booth.no}`;
     const cell = el('div', `booth zone-${zone.id}${booth.vendors.length ? '' : ' is-empty'}`);
     cell.style.setProperty('--zone-pos', zone.row);
+    cell.style.setProperty('--zone-pos-m', MOBILE_COLUMN[zone.row]);
     cell.style.setProperty('--booth-pos', booth.no + 1);
     cell.appendChild(el('span', 'booth-no', id));
     booth.vendors.forEach((v) => cell.appendChild(vendorNode(v)));

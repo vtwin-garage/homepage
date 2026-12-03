@@ -238,12 +238,12 @@
   .map-scroll-hint { display: block; }
 }
 
-/* スマホでは縦向きに並べ替え、国道・道の駅を下側に置く */
+/* スマホでは図を時計回りに90°回し、国道・道の駅を下側に置く(左からC・B・通路・A) */
 @media (max-width: 760px) {
   .map-scroll-hint { display: none; }
   .map-scroll { padding: 12px; overflow-x: visible; }
   .booth-map {
-    grid-template-columns: 1fr 26px 1fr 1fr;
+    grid-template-columns: 1fr 1fr 26px 1fr;
     grid-template-rows: 40px repeat(10, auto) 44px 52px;
     gap: 5px;
     min-width: 0;
@@ -251,7 +251,7 @@
   .zone-label,
   .booth {
     grid-row: var(--booth-pos);
-    grid-column: var(--zone-pos);
+    grid-column: var(--zone-pos-m);
   }
   .zone-label {
     writing-mode: horizontal-tb;
@@ -271,7 +271,7 @@
   .day-chip { font-size: 0.66rem; padding: 0 6px; }
 
   .map-aisle {
-    grid-column: 2;
+    grid-column: 3;
     grid-row: 1 / 12;
     writing-mode: vertical-rl;
     text-orientation: upright;
