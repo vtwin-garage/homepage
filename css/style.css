@@ -273,6 +273,7 @@ h1, h2, h3, h4,
   text-align: center;
   min-width: 140px;
 }
+.schedule-map-link { text-align: center; margin-top: 28px; }
 .schedule-body h3 { margin: 0 0 8px; }
 .schedule-body p { margin: 4px 0; color: var(--color-text-light); }
 
