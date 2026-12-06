@@ -5,7 +5,7 @@ const ZONES = [
     booths: [
       { no: 1, vendors: [
         { name: 'フリマ', item: '', day: '19' },
-        { name: 'ちえみん', item: '占い', day: '20' },
+        { name: 'ちょこんと占い庵', item: '', day: '20' },
       ] },
       { no: 2, vendors: [
         { name: 'フリマ', item: '', day: '19' },
@@ -13,7 +13,7 @@ const ZONES = [
       ] },
       { no: 3, vendors: [
         { name: 'フリマ', item: '', day: '19' },
-        { name: '0922', item: 'イラスト・ジブラス', day: '20' },
+        { name: '0922', item: 'イラスト・シーグラス', day: '20' },
       ] },
       { no: 4, vendors: [
         { name: 'フリマ', item: '', day: '19' },
@@ -21,22 +21,23 @@ const ZONES = [
       ] },
       { no: 5, vendors: [
         { name: 'フリマ', item: '', day: '19' },
-        { name: 'カワサキ', item: '', day: '20' },
+        { name: 'フリマ', item: '', day: '20' },
       ] },
       { no: 6, vendors: [
         { name: 'フリマ', item: '', day: '19' },
-        { name: 'はちみつ', item: '酵母パン屋', day: '20' },
+        { name: 'siamiel', item: 'はちみつ酵母', day: '20' },
       ] },
       { no: 7, vendors: [
         { name: 'フリマ', item: '', day: '19' },
-        { name: '浦てん', item: 'フリマ', day: '20' },
+        { name: 'フリマ', item: '', day: '20' },
       ] },
+      // 個人の出店者は名前を載せず「フリマ」と表記する
       { no: 8, vendors: [
-        { name: '浄徳', item: '古着・雑貨', day: '19' },
-        { name: '嶋', item: '古本・レコード', day: '20' },
+        { name: 'フリマ', item: '', day: '19' },
+        { name: 'フリマ', item: '', day: '20' },
       ] },
-      { no: 9, vendors: [{ name: '岩城', item: '薬膳・フリマ', day: 'both' }] },
-      { no: 10, vendors: [{ name: 'fortuelove', item: 'クロッシェ・水引アクセサリー', day: 'both' }] },
+      { no: 9, vendors: [{ name: 'フリマ', item: '', day: 'both' }] },
+      { no: 10, vendors: [{ name: 'fortuelove', item: '占い・水引アクセサリー', day: 'both' }] },
     ],
   },
   {
@@ -45,22 +46,22 @@ const ZONES = [
     booths: [
       { no: 1, vendors: [
         { name: 'momo', item: '米粉パン・焼菓子', day: '19' },
-        { name: 'Ryoma', item: 'パン工房', day: '20' },
+        { name: 'Ryomaパン工房', item: '手作りパン・カツサンド', day: '20' },
       ] },
       { no: 2, vendors: [] },
       { no: 3, vendors: [{ name: 'LOOSE NEEDLE', item: 'レザークラフト', day: 'both' }] },
       { no: 4, vendors: [
-        { name: 'Soul The', item: '古着・クラフト', day: '19' },
-        { name: 'nalu', item: '帽子', day: '20' },
+        { name: 'Soluine', item: '子供服・フィギュアほか', day: '19' },
+        { name: 'Nalu', item: 'ハンドメイド帽子・ビーニー', day: '20' },
       ] },
       { no: 5, vendors: [
-        { name: 'カワサキ', item: '', day: '19' },
-        { name: 'オーパス', item: 'ベーカリー', day: '20' },
+        { name: 'カワサキ', item: 'バイク', day: '19' },
+        { name: 'OPUS.Bakery', item: 'パン', day: '20' },
       ] },
       { no: 6, vendors: [] },
-      { no: 7, vendors: [{ name: '温もりサロン AKaLT', item: '', day: 'both' }] },
+      { no: 7, vendors: [{ name: '温もりサロン Akari', item: '', day: 'both' }] },
       { no: 8, vendors: [
-        { name: '岩崎 花明', item: 'フリマ', day: '19' },
+        { name: 'フリマ', item: '', day: '19' },
         { name: '気まぐれパン屋かのん', item: '', day: '20' },
       ] },
       { no: 9, vendors: [] },
@@ -85,8 +86,8 @@ const ZONES = [
       { no: 6, vendors: [] },
       { no: 7, vendors: [{ name: 'Coffee Cubed spot', item: '', day: 'both' }] },
       { no: 8, vendors: [
-        { name: '中川屋', item: '雑貨', day: '19' },
-        { name: '7/8 CLOTH STREET', item: 'ヴィンテージ古着', day: '20' },
+        { name: '中川屋', item: 'シフォン・玉子とお惣菜', day: '19' },
+        { name: '7/8 CLOTHING', item: 'ヴィンテージ古着', day: '20' },
       ] },
       { no: 9, vendors: [] },
       { no: 10, vendors: [{ name: 'PROSTOCK', item: 'アメリカン雑貨', day: 'both' }], note: 'B-10と2ブース' },
