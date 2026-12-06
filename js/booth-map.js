@@ -259,20 +259,3 @@ ZONES.forEach((zone) => {
   card.appendChild(ul);
   lists.appendChild(card);
 });
-
-// 画面がせまいときもPC版と同じ配置で見せるため、760px幅で組んだ配置図を画面幅に合わせて縮小する
-const MAP_DESIGN_WIDTH = 760;
-function fitMap() {
-  const frame = map.parentElement;
-  const style = getComputedStyle(frame);
-  const available = frame.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-  if (available < MAP_DESIGN_WIDTH) {
-    map.style.width = `${MAP_DESIGN_WIDTH}px`;
-    map.style.zoom = available / MAP_DESIGN_WIDTH;
-  } else {
-    map.style.width = '';
-    map.style.zoom = '';
-  }
-}
-fitMap();
-window.addEventListener('resize', fitMap);
