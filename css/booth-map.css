@@ -5,10 +5,12 @@
   --zone-b-soft: #e5f0fb;
   --zone-c: #3a9e4f;
   --zone-c-soft: #e3f4e6;
+  --zone-outdoor: #d9822b;
+  --zone-outdoor-soft: #fdf0e1;
   --road: #5b5b5b;
 }
 
-.booth-map-page { max-width: 1240px; }
+.booth-map-page { max-width: 1100px; }
 
 /* Legend */
 .map-legend {
@@ -25,6 +27,7 @@
 .zone-dot.zone-a { background: var(--zone-a); }
 .zone-dot.zone-b { background: var(--zone-b); }
 .zone-dot.zone-c { background: var(--zone-c); }
+.zone-dot.zone-outdoor { background: var(--zone-outdoor); border-radius: 50%; }
 
 .day-chip {
   display: inline-block;
@@ -39,16 +42,8 @@
 .day-chip.day-20 { background: #ffd9e2; color: #8a1f3d; }
 .day-chip.day-both { background: var(--color-primary); color: #fff; }
 
-/* Map */
-.map-scroll-hint {
-  display: none;
-  text-align: center;
-  font-size: 0.85rem;
-  color: var(--color-text-light);
-  margin: 0 0 8px;
-}
-.map-scroll {
-  overflow-x: auto;
+/* Map: 左からA区画・通路・B区画・C区画・屋外ブース、下側が国道166号線 */
+.map-frame {
   background: var(--color-card);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-soft);
@@ -57,44 +52,43 @@
 }
 .booth-map {
   display: grid;
-  grid-template-columns: 56px repeat(10, minmax(88px, 1fr)) 52px 64px;
-  grid-template-rows: auto 44px auto auto;
+  grid-template-columns: 1fr 34px 1fr 1fr 200px;
   gap: 6px;
-  min-width: 1120px;
-}
-
-.zone-label,
-.booth {
-  grid-row: var(--zone-pos);
-  grid-column: var(--booth-pos);
+  max-width: 1000px;
+  margin: 0 auto;
 }
 
 .zone-label {
   display: flex;
   align-items: center;
   justify-content: center;
-  writing-mode: vertical-rl;
-  text-orientation: upright;
+  padding: 8px 4px;
   color: #fff;
   font-family: var(--font-heading);
   font-weight: 900;
   font-size: 1rem;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.1em;
   border-radius: 10px;
 }
 .zone-label.zone-a { background: var(--zone-a); }
 .zone-label.zone-b { background: var(--zone-b); }
 .zone-label.zone-c { background: var(--zone-c); }
 
-.booth {
+.zone-strip {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 8px;
-  min-height: 120px;
+}
+.zone-strip .booth { flex: 1; }
+
+.booth {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
   border-radius: 10px;
   border: 2px solid;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   line-height: 1.4;
 }
 .booth.zone-a { border-color: var(--zone-a); background: var(--zone-a-soft); }
@@ -109,11 +103,11 @@
 .booth-no {
   font-family: var(--font-heading);
   font-weight: 900;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   color: var(--color-text);
 }
 .booth-vendor { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
-.booth-vendor + .booth-vendor { border-top: 1px dashed rgba(0, 0, 0, 0.15); padding-top: 6px; }
+.booth-vendor + .booth-vendor { border-top: 1px dashed rgba(0, 0, 0, 0.15); padding-top: 5px; }
 .vendor-name { font-weight: 700; color: var(--color-text); word-break: break-word; }
 .vendor-insta {
   text-decoration: underline;
@@ -130,12 +124,10 @@
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d62976' stroke-width='2.4'%3E%3Crect x='2.5' y='2.5' width='19' height='19' rx='5.5'/%3E%3Ccircle cx='12' cy='12' r='4.3'/%3E%3Ccircle cx='17.4' cy='6.6' r='0.6' fill='%23d62976'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .vendor-insta:hover { color: #d62976; }
-.vendor-item { color: var(--color-text-light); font-size: 0.75rem; }
+.vendor-item { color: var(--color-text-light); font-size: 0.76rem; }
 .booth-note { font-size: 0.72rem; font-weight: 700; color: var(--zone-b); }
 
 .map-aisle {
-  grid-column: 1 / 12;
-  grid-row: 2;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -143,50 +135,81 @@
   border-radius: 8px;
   color: var(--color-text-light);
   font-weight: 700;
-  letter-spacing: 0.5em;
+  font-size: 0.85rem;
 }
+.map-aisle-main {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 1.2em;
+}
+.map-aisle-cross { letter-spacing: 1em; }
 
-.map-road {
-  grid-column: 12;
-  grid-row: 1 / 5;
-  background: var(--road);
-  border-radius: 6px;
-  position: relative;
+.map-outdoor {
+  grid-column: 5;
+  grid-row: var(--outdoor-desktop-rows);
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 8px;
+  border: 2px dashed var(--zone-outdoor);
+  border-radius: 14px;
+  background: var(--zone-outdoor-soft);
+}
+.map-outdoor-label {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 0.95rem;
+  color: var(--zone-outdoor);
+}
+.map-outdoor-row { display: flex; gap: 6px; }
+.map-outdoor-booth {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-image: linear-gradient(to bottom, #fff 50%, transparent 50%);
-  background-size: 3px 28px;
-  background-repeat: repeat-y;
-  background-position: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 2px solid var(--zone-outdoor);
+  background: #fff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.map-road {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
   background-color: var(--road);
+  background-image: linear-gradient(to right, #fff 50%, transparent 50%);
+  background-size: 32px 3px;
+  background-repeat: repeat-x;
+  background-position: center;
 }
 .road-name {
-  writing-mode: vertical-rl;
   background: var(--road);
   color: #fff;
   font-weight: 900;
-  font-size: 0.95rem;
-  letter-spacing: 0.2em;
-  padding: 10px 4px;
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  padding: 2px 14px;
 }
 
 .map-station {
-  grid-column: 13;
-  grid-row: 1 / 5;
   display: flex;
   align-items: center;
   justify-content: center;
   background: var(--color-accent);
   border-radius: 10px;
-  text-align: center;
 }
 .station-name {
-  writing-mode: vertical-rl;
   font-family: var(--font-heading);
   font-weight: 900;
   font-size: 1rem;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.05em;
   color: var(--color-text);
 }
 
@@ -232,69 +255,37 @@
 .map-note { text-align: center; font-size: 0.9rem; color: var(--color-text-light); }
 .map-back { text-align: center; margin-top: 24px; }
 
-.road-name { text-orientation: upright; }
-
-@media (max-width: 1220px) {
-  .map-scroll-hint { display: block; }
-}
-
-/* スマホでは図を時計回りに90°回し、国道・道の駅を下側に置く(左からC・B・通路・A) */
+/* スマホでは屋外ブースを国道のすぐ上(B・C区画の下)に移して4列に収める */
 @media (max-width: 760px) {
-  .map-scroll-hint { display: none; }
-  .map-scroll { padding: 12px; overflow-x: visible; }
+  .map-frame { padding: 10px; }
   .booth-map {
-    grid-template-columns: 1fr 1fr 26px 1fr;
-    grid-template-rows: 40px repeat(10, auto) 44px 52px;
-    gap: 5px;
-    min-width: 0;
-  }
-  .zone-label,
-  .booth {
-    grid-row: var(--booth-pos);
-    grid-column: var(--zone-pos-m);
-  }
-  .zone-label {
-    writing-mode: horizontal-tb;
-    letter-spacing: 0.05em;
-    font-size: 0.95rem;
-  }
-  .booth {
-    min-height: 0;
-    padding: 6px;
+    grid-template-columns: 1fr 22px 1fr 1fr;
     gap: 4px;
-    font-size: 0.74rem;
+  }
+  .zone-label { font-size: 0.85rem; letter-spacing: 0; padding: 6px 2px; }
+  .zone-strip { gap: 4px; }
+  .booth {
+    padding: 5px;
+    gap: 3px;
+    font-size: 0.72rem;
     border-width: 1.5px;
+    border-radius: 8px;
   }
-  .booth.is-empty { min-height: 44px; }
-  .booth-no { font-size: 0.78rem; }
-  .vendor-item { font-size: 0.68rem; }
-  .day-chip { font-size: 0.66rem; padding: 0 6px; }
-
-  .map-aisle {
-    grid-column: 3;
-    grid-row: 1 / 12;
-    writing-mode: vertical-rl;
-    text-orientation: upright;
-    letter-spacing: 1em;
-    font-size: 0.8rem;
+  .booth-no { font-size: 0.76rem; }
+  .vendor-item { font-size: 0.66rem; }
+  .day-chip { font-size: 0.62rem; padding: 0 5px; }
+  .map-aisle { font-size: 0.72rem; }
+  .map-aisle-main { letter-spacing: 0.8em; }
+  .map-outdoor {
+    grid-column: 3 / 5;
+    grid-row: var(--outdoor-mobile-row);
+    flex-direction: row;
+    justify-content: center;
+    padding: 8px;
+    margin-top: 4px;
   }
-  .map-road {
-    grid-column: 1 / 5;
-    grid-row: 12;
-    background-image: linear-gradient(to right, #fff 50%, transparent 50%);
-    background-size: 28px 3px;
-    background-repeat: repeat-x;
-  }
-  .road-name {
-    writing-mode: horizontal-tb;
-    padding: 2px 12px;
-    font-size: 0.9rem;
-    letter-spacing: 0.1em;
-  }
-  .map-station {
-    grid-column: 1 / 5;
-    grid-row: 13;
-  }
-  .station-name { writing-mode: horizontal-tb; }
-  .station-name br { display: none; }
+  .map-outdoor-label { font-size: 0.8rem; writing-mode: vertical-rl; }
+  .map-outdoor-booth { width: 44px; height: 44px; font-size: 0.66rem; }
+  .road-name { font-size: 0.9rem; letter-spacing: 0.08em; }
+  .station-name { font-size: 0.9rem; }
 }

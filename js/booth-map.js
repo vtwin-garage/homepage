@@ -2,7 +2,6 @@ const ZONES = [
   {
     id: 'a',
     label: 'A区画',
-    row: 1,
     booths: [
       { no: 1, vendors: [{ name: 'ちえみん', item: '占い', day: '20' }] },
       { no: 2, vendors: [{ name: 'カイロプラクティック', item: '', day: '20' }] },
@@ -22,7 +21,6 @@ const ZONES = [
   {
     id: 'b',
     label: 'B区画',
-    row: 3,
     booths: [
       { no: 1, vendors: [
         { name: 'momo', item: '米粉パン・焼菓子', day: '19' },
@@ -51,7 +49,6 @@ const ZONES = [
   {
     id: 'c',
     label: 'C区画',
-    row: 4,
     booths: [
       { no: 1, vendors: [{ name: 'Roots', item: 'ストリートウェア', day: 'both' }] },
       { no: 2, vendors: [] },
@@ -78,8 +75,10 @@ const ZONES = [
 
 const DAY_LABEL = { '19': '19日', '20': '20日', both: '両日' };
 
-// スマホでは図を時計回りに90°回すので、上段のA区画が右端・下段のC区画が左端になる
-const MOBILE_COLUMN = { 1: 4, 3: 2, 4: 1 };
+// 会場の並び(上が奥・下が国道166号線側)。B・C区画は、ここに挙げた番号のすぐ下に横向きの通路がある
+const CROSS_AISLE_BELOW = [9, 6, 3];
+const OUTDOOR_BOOTHS = 3;
+const ZONE_COLUMN = { a: 1, b: 3, c: 4 };
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -105,15 +104,77 @@ function vendorNode(vendor) {
   return wrap;
 }
 
+function boothNode(zone, booth) {
+  const cell = el('div', `booth zone-${zone.id}${booth.vendors.length ? '' : ' is-empty'}`);
+  cell.appendChild(el('span', 'booth-no', `${zone.id.toUpperCase()}-${booth.no}`));
+  booth.vendors.forEach((v) => cell.appendChild(vendorNode(v)));
+  if (booth.note) cell.appendChild(el('span', 'booth-note', booth.note));
+  return cell;
+}
+
+function place(node, column, row) {
+  node.style.gridColumn = column;
+  node.style.gridRow = row;
+  return node;
+}
+
 const map = document.getElementById('boothMap');
 const lists = document.getElementById('zoneLists');
 
+// 行の並びを作る: 1行目は区画名、その下に10番→1番(B・C区画は途中に通路)
+const rowTracks = ['auto'];
+const rowOfBooth = {};
+const crossAisleRows = [];
+for (let no = 10; no >= 1; no -= 1) {
+  rowTracks.push('minmax(72px, auto)');
+  rowOfBooth[no] = rowTracks.length;
+  if (CROSS_AISLE_BELOW.includes(no)) {
+    rowTracks.push('30px');
+    crossAisleRows.push(rowTracks.length);
+  }
+}
+const firstBoothRow = 2;
+const lastBoothRow = rowTracks.length;
+rowTracks.push('auto', '46px', '54px');
+const outdoorStripRow = lastBoothRow + 1;
+const roadRow = lastBoothRow + 2;
+const stationRow = lastBoothRow + 3;
+map.style.gridTemplateRows = rowTracks.join(' ');
+map.style.setProperty('--booth-rows', `${firstBoothRow} / ${lastBoothRow + 1}`);
+map.style.setProperty('--outdoor-desktop-rows', `${rowOfBooth[2]} / ${lastBoothRow + 1}`);
+map.style.setProperty('--outdoor-mobile-row', outdoorStripRow);
+
+const aisle = place(el('div', 'map-aisle map-aisle-main', '通路'), 2, `${firstBoothRow} / ${lastBoothRow + 1}`);
+map.appendChild(aisle);
+crossAisleRows.forEach((row) => map.appendChild(place(el('div', 'map-aisle map-aisle-cross', '通路'), '3 / 5', row)));
+
+const outdoor = el('div', 'map-outdoor');
+outdoor.appendChild(el('span', 'map-outdoor-label', '屋外ブース'));
+const outdoorRow = el('div', 'map-outdoor-row');
+for (let i = 0; i < OUTDOOR_BOOTHS; i += 1) outdoorRow.appendChild(el('span', 'map-outdoor-booth', 'フリマ'));
+outdoor.appendChild(outdoorRow);
+map.appendChild(outdoor);
+
+const road = place(el('div', 'map-road'), '1 / -1', roadRow);
+road.appendChild(el('span', 'road-name', '国道166号線'));
+map.appendChild(road);
+const station = place(el('div', 'map-station'), '1 / -1', stationRow);
+station.appendChild(el('span', 'station-name', '道の駅飯高駅(国道の向かい側)'));
+map.appendChild(station);
+
 ZONES.forEach((zone) => {
-  const zoneLabel = el('div', `zone-label zone-${zone.id}`, zone.label);
-  zoneLabel.style.setProperty('--zone-pos', zone.row);
-  zoneLabel.style.setProperty('--zone-pos-m', MOBILE_COLUMN[zone.row]);
-  zoneLabel.style.setProperty('--booth-pos', 1);
-  map.appendChild(zoneLabel);
+  const column = ZONE_COLUMN[zone.id];
+  map.appendChild(place(el('div', `zone-label zone-${zone.id}`, zone.label), column, 1));
+
+  const descending = [...zone.booths].sort((x, y) => y.no - x.no);
+  if (zone.id === 'a') {
+    // A区画は通路で区切られない1本の列なので、縦に10ブース並べた帯として置く
+    const strip = place(el('div', 'zone-strip'), column, `${firstBoothRow} / ${lastBoothRow + 1}`);
+    descending.forEach((booth) => strip.appendChild(boothNode(zone, booth)));
+    map.appendChild(strip);
+  } else {
+    descending.forEach((booth) => map.appendChild(place(boothNode(zone, booth), column, rowOfBooth[booth.no])));
+  }
 
   const card = el('div', `zone-card zone-${zone.id}`);
   card.appendChild(el('h2', 'zone-card-title', zone.label));
@@ -121,15 +182,6 @@ ZONES.forEach((zone) => {
 
   zone.booths.forEach((booth) => {
     const id = `${zone.id.toUpperCase()}-${booth.no}`;
-    const cell = el('div', `booth zone-${zone.id}${booth.vendors.length ? '' : ' is-empty'}`);
-    cell.style.setProperty('--zone-pos', zone.row);
-    cell.style.setProperty('--zone-pos-m', MOBILE_COLUMN[zone.row]);
-    cell.style.setProperty('--booth-pos', booth.no + 1);
-    cell.appendChild(el('span', 'booth-no', id));
-    booth.vendors.forEach((v) => cell.appendChild(vendorNode(v)));
-    if (booth.note) cell.appendChild(el('span', 'booth-note', booth.note));
-    map.appendChild(cell);
-
     if (booth.vendors.length) {
       const li = el('li', 'zone-card-item');
       li.appendChild(el('span', 'booth-no', id));
