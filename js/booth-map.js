@@ -175,21 +175,36 @@ for (let no = 10; no >= 1; no -= 1) {
 }
 const firstBoothRow = 2;
 const lastBoothRow = rowTracks.length;
-rowTracks.push('auto', '46px', '54px');
+// 区画の下: 屋外ブース(スマホのみ使う行)・会場入口の矢印・国道・道の駅
+rowTracks.push('auto', 'auto', '50px', '54px');
 const outdoorStripRow = lastBoothRow + 1;
-const roadRow = lastBoothRow + 2;
-const stationRow = lastBoothRow + 3;
+const accessRow = lastBoothRow + 2;
+const roadRow = lastBoothRow + 3;
+const stationRow = lastBoothRow + 4;
 map.style.gridTemplateRows = rowTracks.join(' ');
-map.style.setProperty('--booth-rows', `${firstBoothRow} / ${lastBoothRow + 1}`);
-map.style.setProperty('--outdoor-desktop-rows', `${rowOfBooth[3]} / ${lastBoothRow + 1}`);
+map.style.setProperty('--outdoor-desktop-rows', `${rowOfBooth[2]} / ${lastBoothRow + 1}`);
 map.style.setProperty('--outdoor-mobile-row', outdoorStripRow);
+map.style.setProperty('--parking-rows', `${firstBoothRow} / ${lastBoothRow + 1}`);
 
 const aisle = place(el('div', 'map-aisle map-aisle-main', '通路'), 2, `${firstBoothRow} / ${lastBoothRow + 1}`);
 map.appendChild(aisle);
 crossAisleRows.forEach((row) => map.appendChild(place(el('div', 'map-aisle map-aisle-cross', '通路'), '3 / 5', row)));
 
+// 会場の右側: 奥に倉庫、その手前が駐車場
+map.appendChild(place(el('div', 'map-warehouse', '倉庫'), 5, 1));
+const parking = el('div', 'map-parking');
+parking.appendChild(el('span', 'map-parking-label', '駐車場'));
+map.appendChild(parking);
+
+map.appendChild(place(el('div', 'map-entrance', '↕ 会場入口'), 3, accessRow));
+const gate = el('div', 'map-gate', '出入口 ↓');
+gate.style.gridRow = accessRow;
+map.appendChild(gate);
+
 const road = place(el('div', 'map-road'), '1 / -1', roadRow);
+road.appendChild(el('span', 'road-dir', '← 至 奈良'));
 road.appendChild(el('span', 'road-name', '国道166号線'));
+road.appendChild(el('span', 'road-dir', '松阪市街 →'));
 map.appendChild(road);
 const station = place(el('div', 'map-station'), '1 / -1', stationRow);
 station.appendChild(el('span', 'station-name', '道の駅飯高駅(国道の向かい側)'));

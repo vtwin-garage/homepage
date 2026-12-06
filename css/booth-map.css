@@ -10,7 +10,7 @@
   --road: #5b5b5b;
 }
 
-.booth-map-page { max-width: 1100px; }
+.booth-map-page { max-width: 1180px; }
 
 /* Legend */
 .map-legend {
@@ -52,9 +52,9 @@
 }
 .booth-map {
   display: grid;
-  grid-template-columns: 1fr 34px 1fr 1fr 200px;
+  grid-template-columns: 1fr 34px 1fr 1fr minmax(330px, 1.5fr);
   gap: 6px;
-  max-width: 1000px;
+  max-width: 1080px;
   margin: 0 auto;
 }
 
@@ -148,6 +148,9 @@
   grid-column: 5;
   grid-row: var(--outdoor-desktop-rows);
   align-self: end;
+  position: relative;
+  z-index: 1;
+  margin: 0 10px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -163,17 +166,66 @@
   font-size: 0.95rem;
   color: var(--zone-outdoor);
 }
-.map-outdoor-row { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.map-outdoor-row { display: flex; gap: 6px; width: 100%; }
+.map-outdoor-row .booth { flex: 1; min-width: 0; }
 .booth.zone-outdoor {
   border-color: var(--zone-outdoor);
   background: #fff;
-  border-radius: 16px;
+  border-radius: 14px;
+}
+
+/* 会場の右側(倉庫・駐車場)と出入口 */
+.map-warehouse,
+.map-parking {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-family: var(--font-heading);
+  font-weight: 900;
+  letter-spacing: 0.2em;
+}
+.map-warehouse {
+  grid-column: 5;
+  padding: 8px;
+  background: #8a7f72;
+  color: #fff;
+  font-size: 1rem;
+}
+.map-parking {
+  grid-column: 5;
+  grid-row: var(--parking-rows);
+  border: 2px dashed #b9b9b9;
+  background: repeating-linear-gradient(90deg, #f3f3f3 0 56px, #fff 56px 60px);
+  color: #9a9a9a;
+  font-size: 1.3rem;
+}
+.map-parking-label { background: #f3f3f3; padding: 6px 14px; border-radius: 8px; }
+
+.map-entrance,
+.map-gate {
+  align-self: end;
+  justify-self: center;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.map-entrance { background: var(--color-primary); color: #fff; }
+.map-gate {
+  grid-column: 5;
+  justify-self: end;
+  background: var(--color-text);
+  color: #fff;
 }
 
 .map-road {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px;
   border-radius: 6px;
   background-color: var(--road);
   background-image: linear-gradient(to right, #fff 50%, transparent 50%);
@@ -188,6 +240,14 @@
   font-size: 1rem;
   letter-spacing: 0.15em;
   padding: 2px 14px;
+}
+.road-dir {
+  background: var(--road);
+  color: #e6e6e6;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  white-space: nowrap;
 }
 
 .map-station {
@@ -250,13 +310,31 @@
 .map-note { text-align: center; font-size: 0.9rem; color: var(--color-text-light); }
 .map-back { text-align: center; margin-top: 24px; }
 
-/* スマホでは屋外ブースを国道のすぐ上(B・C区画の下)に移して4列に収める */
+/* スマホでは駐車場を細い縦帯にし、屋外ブースは国道のすぐ上に横並びで置く */
 @media (max-width: 760px) {
   .map-frame { padding: 10px; }
   .booth-map {
-    grid-template-columns: 1fr 22px 1fr 1fr;
+    grid-template-columns: 1fr 20px 1fr 1fr 30px;
     gap: 4px;
   }
+  .map-warehouse,
+  .map-parking {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    letter-spacing: 0.1em;
+    padding: 6px 0;
+  }
+  .map-warehouse { font-size: 0.72rem; border-radius: 6px; }
+  .map-parking {
+    font-size: 0.8rem;
+    background: repeating-linear-gradient(0deg, #f3f3f3 0 40px, #fff 40px 43px);
+    border-width: 1.5px;
+  }
+  .map-parking-label { padding: 8px 2px; }
+  .map-entrance, .map-gate { font-size: 0.7rem; padding: 2px 8px; }
+  .map-gate { grid-column: 4 / 6; }
+  .map-road { padding: 0 4px; gap: 4px; }
+  .road-dir { font-size: 0.64rem; padding: 2px 3px; }
   .zone-label { font-size: 0.85rem; letter-spacing: 0; padding: 6px 2px; }
   .zone-strip { gap: 4px; }
   .booth {
@@ -276,11 +354,11 @@
     grid-row: var(--outdoor-mobile-row);
     padding: 8px;
     gap: 6px;
-    margin-top: 4px;
+    margin: 4px 0 0;
   }
   .map-outdoor-label { font-size: 0.85rem; }
-  .map-outdoor-row { flex-direction: row; gap: 4px; }
-  .map-outdoor-row .booth { flex: 1; min-width: 0; border-radius: 12px; }
-  .road-name { font-size: 0.9rem; letter-spacing: 0.08em; }
+  .map-outdoor-row { gap: 4px; }
+  .map-outdoor-row .booth { border-radius: 12px; }
+  .road-name { font-size: 0.82rem; letter-spacing: 0.04em; padding: 2px 4px; }
   .station-name { font-size: 0.9rem; }
 }
