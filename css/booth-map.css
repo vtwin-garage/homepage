@@ -56,7 +56,7 @@
 }
 .booth-map {
   display: grid;
-  grid-template-columns: 1fr 34px 1fr 1fr minmax(250px, 1.5fr);
+  grid-template-columns: 1fr 34px 1fr 1fr minmax(360px, 1.9fr);
   gap: 6px;
   max-width: 1080px;
   margin: 0 auto;
@@ -157,7 +157,7 @@
   align-self: end;
   position: relative;
   z-index: 1;
-  margin: 0 10px;
+  margin: 0 118px 0 10px; /* 右側は出入口の列としてあけ、出入口が右斜め下に来るようにする */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -217,14 +217,14 @@
 .map-road-gate {
   grid-column: 5;
   justify-self: end;
-  width: 128px;
+  width: 104px;
   margin-right: 0;
   position: relative;
   z-index: 2;
 }
 .map-gate {
   align-self: end;
-  margin: 20px 0 4px; /* 上の屋外ブースの枠とくっつかないよう間をあける */
+  margin: 0 0 4px;
   padding: 6px 0;
   border-radius: 10px;
   background: #d62828;
@@ -259,7 +259,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 0 138px 0 10px; /* 右端は出入口のしま模様の分あける */
+  padding: 0 114px 0 10px; /* 右端は出入口のしま模様の分あける */
   border-radius: 6px;
   background-color: var(--road);
   background-image: linear-gradient(to right, #fff 50%, transparent 50%);
@@ -344,7 +344,7 @@
 .map-note { text-align: center; font-size: 0.9rem; color: var(--color-text-light); }
 .map-back { text-align: center; margin-top: 24px; }
 
-/* 画面がせまいときも配置はPC版と同じ。配置図を760px幅で組み、枠の中で横にスクロールして見る */
+/* 画面がせまいときも配置はPC版と同じ。配置図を1000px幅で組み、枠の中で横にスクロールして見る */
 .map-zoom-hint { display: none; }
 @media (max-width: 760px) {
   .booth-map-page { padding: 16px 12px 50px; }
@@ -353,7 +353,7 @@
   .map-legend { gap: 4px 10px; font-size: 0.76rem; margin-bottom: 8px; }
   .zone-dot { width: 12px; height: 12px; }
   .map-frame { padding: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .booth-map { width: 760px; max-width: none; }
+  .booth-map { width: 1000px; max-width: none; }
   .map-zoom-hint {
     display: block;
     margin: 0 0 6px;
