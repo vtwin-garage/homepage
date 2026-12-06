@@ -352,7 +352,8 @@
   .booth-map-page .section-lead { font-size: 0.8rem; margin-bottom: 8px; }
   .map-legend { gap: 4px 10px; font-size: 0.76rem; margin-bottom: 8px; }
   .zone-dot { width: 12px; height: 12px; }
-  .map-frame { padding: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .map-frame { padding: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; touch-action: manipulation; cursor: zoom-out; }
+  .map-frame.is-fit { overflow-x: hidden; cursor: zoom-in; }
   .booth-map { width: 1000px; max-width: none; }
   .map-zoom-hint {
     display: block;

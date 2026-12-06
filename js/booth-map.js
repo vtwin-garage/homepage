@@ -264,3 +264,48 @@ ZONES.forEach((zone) => {
   card.appendChild(ul);
   lists.appendChild(card);
 });
+
+// スマホ: 配置図をタップすると「全体表示(画面幅に縮小)」と「拡大(横スクロール)」を切り替える
+const mapFrame = map.parentElement;
+const zoomHint = document.querySelector('.map-zoom-hint');
+const phoneQuery = window.matchMedia('(max-width: 760px)');
+const MAP_PHONE_WIDTH = 1000; // css/booth-map.css のスマホ用 .booth-map の幅と同じ値
+let lastToggle = 0;
+
+function updateFit() {
+  const fit = phoneQuery.matches && mapFrame.classList.contains('is-fit');
+  if (fit) {
+    const style = getComputedStyle(mapFrame);
+    const available = mapFrame.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    map.style.zoom = available / MAP_PHONE_WIDTH;
+  } else {
+    map.style.zoom = '';
+  }
+  if (zoomHint) {
+    zoomHint.textContent = fit
+      ? '※全体を表示中です。見たい場所をタップすると拡大します'
+      : '※左右にスクロールできます。タップすると全体を表示します';
+  }
+}
+
+mapFrame.addEventListener('click', (event) => {
+  if (!phoneQuery.matches || event.target.closest('a')) return;
+  // ダブルタップでも1回分の切り替えになるようにする
+  const now = Date.now();
+  if (now - lastToggle < 400) return;
+  lastToggle = now;
+
+  // タップした場所が切り替え後も指の下に来るよう、位置を合わせる
+  const before = map.getBoundingClientRect();
+  const fx = (event.clientX - before.left) / before.width;
+  const fy = (event.clientY - before.top) / before.height;
+  mapFrame.classList.toggle('is-fit');
+  updateFit();
+  const after = map.getBoundingClientRect();
+  mapFrame.scrollLeft += after.left + fx * after.width - event.clientX;
+  window.scrollBy(0, after.top + fy * after.height - event.clientY);
+});
+
+phoneQuery.addEventListener('change', updateFit);
+window.addEventListener('resize', updateFit);
+updateFit();
