@@ -92,13 +92,28 @@ const ZONES = [
       { no: 10, vendors: [{ name: 'PROSTOCK', item: 'アメリカン雑貨', day: 'both' }], note: 'B-10と2ブース' },
     ],
   },
+  {
+    id: 'outdoor',
+    label: '屋外ブース',
+    prefix: '屋外',
+    booths: [
+      { no: 1, vendors: [{ name: 'フリマ', item: '', day: 'both' }] },
+      { no: 2, vendors: [
+        { name: 'フリマ', item: '', day: '19' },
+        { name: 'ハーレーバイク展示', item: '', day: '20' },
+      ] },
+      { no: 3, vendors: [
+        { name: 'フリマ', item: '', day: '19' },
+        { name: 'カワサキ', item: '', day: '20' },
+      ] },
+    ],
+  },
 ];
 
 const DAY_LABEL = { '19': '19日', '20': '20日', both: '両日' };
 
 // 会場の並び(上が奥・下が国道166号線側)。B・C区画は、ここに挙げた番号のすぐ下に横向きの通路がある
 const CROSS_AISLE_BELOW = [9, 6, 3];
-const OUTDOOR_BOOTHS = 3;
 const ZONE_COLUMN = { a: 1, b: 3, c: 4 };
 
 function el(tag, className, text) {
@@ -125,9 +140,13 @@ function vendorNode(vendor) {
   return wrap;
 }
 
+function boothId(zone, booth) {
+  return `${zone.prefix || zone.id.toUpperCase()}-${booth.no}`;
+}
+
 function boothNode(zone, booth) {
   const cell = el('div', `booth zone-${zone.id}${booth.vendors.length ? '' : ' is-empty'}`);
-  cell.appendChild(el('span', 'booth-no', `${zone.id.toUpperCase()}-${booth.no}`));
+  cell.appendChild(el('span', 'booth-no', boothId(zone, booth)));
   booth.vendors.forEach((v) => cell.appendChild(vendorNode(v)));
   if (booth.note) cell.appendChild(el('span', 'booth-note', booth.note));
   return cell;
@@ -162,19 +181,12 @@ const roadRow = lastBoothRow + 2;
 const stationRow = lastBoothRow + 3;
 map.style.gridTemplateRows = rowTracks.join(' ');
 map.style.setProperty('--booth-rows', `${firstBoothRow} / ${lastBoothRow + 1}`);
-map.style.setProperty('--outdoor-desktop-rows', `${rowOfBooth[2]} / ${lastBoothRow + 1}`);
+map.style.setProperty('--outdoor-desktop-rows', `${rowOfBooth[3]} / ${lastBoothRow + 1}`);
 map.style.setProperty('--outdoor-mobile-row', outdoorStripRow);
 
 const aisle = place(el('div', 'map-aisle map-aisle-main', '通路'), 2, `${firstBoothRow} / ${lastBoothRow + 1}`);
 map.appendChild(aisle);
 crossAisleRows.forEach((row) => map.appendChild(place(el('div', 'map-aisle map-aisle-cross', '通路'), '3 / 5', row)));
-
-const outdoor = el('div', 'map-outdoor');
-outdoor.appendChild(el('span', 'map-outdoor-label', '屋外ブース'));
-const outdoorRow = el('div', 'map-outdoor-row');
-for (let i = 0; i < OUTDOOR_BOOTHS; i += 1) outdoorRow.appendChild(el('span', 'map-outdoor-booth', 'フリマ'));
-outdoor.appendChild(outdoorRow);
-map.appendChild(outdoor);
 
 const road = place(el('div', 'map-road'), '1 / -1', roadRow);
 road.appendChild(el('span', 'road-name', '国道166号線'));
@@ -185,15 +197,23 @@ map.appendChild(station);
 
 ZONES.forEach((zone) => {
   const column = ZONE_COLUMN[zone.id];
-  map.appendChild(place(el('div', `zone-label zone-${zone.id}`, zone.label), column, 1));
-
   const descending = [...zone.booths].sort((x, y) => y.no - x.no);
-  if (zone.id === 'a') {
+  if (zone.id === 'outdoor') {
+    // 屋外ブースは国道のそば(C区画の右下)。スマホではCSSで国道のすぐ上の横並びに移す
+    const outdoor = el('div', 'map-outdoor');
+    outdoor.appendChild(el('span', 'map-outdoor-label', zone.label));
+    const outdoorRow = el('div', 'map-outdoor-row');
+    zone.booths.forEach((booth) => outdoorRow.appendChild(boothNode(zone, booth)));
+    outdoor.appendChild(outdoorRow);
+    map.appendChild(outdoor);
+  } else if (zone.id === 'a') {
+    map.appendChild(place(el('div', `zone-label zone-${zone.id}`, zone.label), column, 1));
     // A区画は通路で区切られない1本の列なので、縦に10ブース並べた帯として置く
     const strip = place(el('div', 'zone-strip'), column, `${firstBoothRow} / ${lastBoothRow + 1}`);
     descending.forEach((booth) => strip.appendChild(boothNode(zone, booth)));
     map.appendChild(strip);
   } else {
+    map.appendChild(place(el('div', `zone-label zone-${zone.id}`, zone.label), column, 1));
     descending.forEach((booth) => map.appendChild(place(boothNode(zone, booth), column, rowOfBooth[booth.no])));
   }
 
@@ -202,7 +222,7 @@ ZONES.forEach((zone) => {
   const ul = el('ul', 'zone-card-list');
 
   zone.booths.forEach((booth) => {
-    const id = `${zone.id.toUpperCase()}-${booth.no}`;
+    const id = boothId(zone, booth);
     if (booth.vendors.length) {
       const li = el('li', 'zone-card-item');
       li.appendChild(el('span', 'booth-no', id));

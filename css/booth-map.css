@@ -163,19 +163,11 @@
   font-size: 0.95rem;
   color: var(--zone-outdoor);
 }
-.map-outdoor-row { display: flex; gap: 6px; }
-.map-outdoor-booth {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  border: 2px solid var(--zone-outdoor);
+.map-outdoor-row { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.booth.zone-outdoor {
+  border-color: var(--zone-outdoor);
   background: #fff;
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--color-text);
+  border-radius: 16px;
 }
 
 .map-road {
@@ -230,6 +222,9 @@
 .zone-card.zone-a { border-top-color: var(--zone-a); }
 .zone-card.zone-b { border-top-color: var(--zone-b); }
 .zone-card.zone-c { border-top-color: var(--zone-c); }
+.zone-card.zone-outdoor { border-top-color: var(--zone-outdoor); }
+.zone-card.zone-outdoor .zone-card-title { color: var(--zone-outdoor); }
+.zone-card.zone-outdoor .booth-no { min-width: 56px; }
 .zone-card-title {
   margin: 0;
   padding: 16px 22px 8px;
@@ -277,15 +272,15 @@
   .map-aisle { font-size: 0.72rem; }
   .map-aisle-main { letter-spacing: 0.8em; }
   .map-outdoor {
-    grid-column: 3 / 5;
+    grid-column: 1 / -1;
     grid-row: var(--outdoor-mobile-row);
-    flex-direction: row;
-    justify-content: center;
     padding: 8px;
+    gap: 6px;
     margin-top: 4px;
   }
-  .map-outdoor-label { font-size: 0.8rem; writing-mode: vertical-rl; }
-  .map-outdoor-booth { width: 44px; height: 44px; font-size: 0.66rem; }
+  .map-outdoor-label { font-size: 0.85rem; }
+  .map-outdoor-row { flex-direction: row; gap: 4px; }
+  .map-outdoor-row .booth { flex: 1; min-width: 0; border-radius: 12px; }
   .road-name { font-size: 0.9rem; letter-spacing: 0.08em; }
   .station-name { font-size: 0.9rem; }
 }
