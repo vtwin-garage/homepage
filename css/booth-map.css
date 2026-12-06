@@ -224,7 +224,7 @@
 }
 .map-gate {
   align-self: end;
-  margin-bottom: 4px;
+  margin: 20px 0 4px; /* 上の屋外ブースの枠とくっつかないよう間をあける */
   padding: 6px 0;
   border-radius: 10px;
   background: #d62828;
