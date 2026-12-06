@@ -218,7 +218,7 @@
   grid-column: 5;
   justify-self: end;
   width: 128px;
-  margin-right: 118px; /* 右端の「松阪市街 →」の手前 */
+  margin-right: 0;
   position: relative;
   z-index: 2;
 }
@@ -259,7 +259,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 0 10px;
+  padding: 0 138px 0 10px; /* 右端は出入口のしま模様の分あける */
   border-radius: 6px;
   background-color: var(--road);
   background-image: linear-gradient(to right, #fff 50%, transparent 50%);
