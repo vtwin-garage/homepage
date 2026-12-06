@@ -175,7 +175,7 @@ for (let no = 10; no >= 1; no -= 1) {
 }
 const firstBoothRow = 2;
 const lastBoothRow = rowTracks.length;
-// 区画の下: 屋外ブース(スマホのみ使う行)・会場入口の矢印・国道・道の駅
+// 区画の下: 屋外ブース(スマホのみ使う行)・出入口・国道・道の駅
 rowTracks.push('auto', 'auto', '50px', '54px');
 const outdoorStripRow = lastBoothRow + 1;
 const accessRow = lastBoothRow + 2;
@@ -197,7 +197,6 @@ const parking = el('div', 'map-parking');
 parking.appendChild(el('span', 'map-parking-label', '駐車場'));
 map.appendChild(parking);
 
-map.appendChild(place(el('div', 'map-entrance', '↕ 会場入口'), 3, accessRow));
 const gate = el('div', 'map-gate', '出入口 ↓');
 gate.style.gridRow = accessRow;
 map.appendChild(gate);

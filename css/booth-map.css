@@ -204,7 +204,6 @@
 }
 .map-parking-label { background: #f3f3f3; padding: 6px 14px; border-radius: 8px; }
 
-.map-entrance,
 .map-gate {
   align-self: end;
   justify-self: center;
@@ -214,7 +213,6 @@
   font-weight: 900;
   white-space: nowrap;
 }
-.map-entrance { background: var(--color-primary); color: #fff; }
 .map-gate {
   grid-column: 5;
   justify-self: end;
@@ -335,7 +333,7 @@
     margin: 0;
   }
   .map-parking-label { padding: 8px 2px; }
-  .map-entrance, .map-gate { font-size: 0.7rem; padding: 2px 8px; }
+  .map-gate { font-size: 0.7rem; padding: 2px 8px; }
   .map-gate { grid-column: 4 / 6; }
   .map-road { padding: 0 4px; gap: 4px; }
   .road-dir { font-size: 0.64rem; padding: 2px 3px; }
