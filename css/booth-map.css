@@ -10,16 +10,20 @@
   --road: #5b5b5b;
 }
 
-.booth-map-page { max-width: 1180px; }
+/* 開いてすぐ配置図が見えるよう、見出しまわりを詰める */
+.booth-map-page { max-width: 1180px; padding-top: 24px; }
+.booth-map-page .section-title { font-size: 1.45rem; margin-bottom: 6px; }
+.booth-map-page .section-title::after { margin-top: 8px; }
+.booth-map-page .section-lead { margin-bottom: 12px; font-size: 0.9rem; line-height: 1.6; }
 
 /* Legend */
 .map-legend {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px 20px;
-  margin-bottom: 24px;
-  font-size: 0.95rem;
+  gap: 6px 16px;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
   font-weight: 700;
 }
 .legend-item { display: inline-flex; align-items: center; gap: 6px; }
@@ -47,7 +51,7 @@
   background: var(--color-card);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-soft);
-  padding: 20px;
+  padding: 14px;
   margin-bottom: 40px;
 }
 .booth-map {
@@ -84,13 +88,15 @@
 .booth {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding: 8px 10px;
+  gap: 3px;
+  padding: 5px 8px;
   border-radius: 10px;
   border: 2px solid;
-  font-size: 0.82rem;
-  line-height: 1.4;
+  font-size: 0.8rem;
+  line-height: 1.35;
 }
+/* A-1・B-1・C-1の下の余白(B-1と同じ高さだけ確保し、中身は見せない) */
+.booth.map-spacer { visibility: hidden; }
 .booth.zone-a { border-color: var(--zone-a); background: var(--zone-a-soft); }
 .booth.zone-b { border-color: var(--zone-b); background: var(--zone-b-soft); }
 .booth.zone-c { border-color: var(--zone-c); background: var(--zone-c-soft); }
@@ -106,8 +112,9 @@
   font-size: 0.88rem;
   color: var(--color-text);
 }
-.booth-vendor { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
-.booth-vendor + .booth-vendor { border-top: 1px dashed rgba(0, 0, 0, 0.15); padding-top: 5px; }
+/* 日付マークと店名を1行に並べ、取扱品目は続けて小さく表示 */
+.booth-vendor { display: flex; flex-wrap: wrap; align-items: center; gap: 1px 5px; }
+.booth-vendor + .booth-vendor { border-top: 1px dashed rgba(0, 0, 0, 0.15); padding-top: 3px; }
 .vendor-name { font-weight: 700; color: var(--color-text); word-break: break-word; }
 .vendor-insta {
   text-decoration: underline;
@@ -154,8 +161,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 12px 8px;
+  gap: 6px;
+  padding: 8px;
   border: 2px dashed var(--zone-outdoor);
   border-radius: 14px;
   background: var(--zone-outdoor-soft);
@@ -312,7 +319,14 @@
 
 /* スマホでは駐車場を細い縦帯にし、屋外ブースは国道のすぐ上に横並びで置く */
 @media (max-width: 760px) {
-  .map-frame { padding: 10px; }
+  .booth-map-page { padding: 16px 12px 50px; }
+  .booth-map-page .section-title { font-size: 1.25rem; }
+  .booth-map-page .section-lead { font-size: 0.8rem; margin-bottom: 8px; }
+  .map-legend { gap: 4px 10px; font-size: 0.76rem; margin-bottom: 8px; }
+  .zone-dot { width: 12px; height: 12px; }
+  .map-frame { padding: 6px; }
+  /* スマホの配置図では品目を省略(下の区画別リストに表示) */
+  .booth-map .vendor-item { display: none; }
   .booth-map {
     grid-template-columns: 1fr 20px 1fr 1fr 30px;
     gap: 4px;
@@ -340,8 +354,8 @@
   .zone-label { font-size: 0.85rem; letter-spacing: 0; padding: 6px 2px; }
   .zone-strip { gap: 4px; }
   .booth {
-    padding: 5px;
-    gap: 3px;
+    padding: 4px;
+    gap: 2px;
     font-size: 0.72rem;
     border-width: 1.5px;
     border-radius: 8px;

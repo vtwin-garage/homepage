@@ -166,21 +166,22 @@ const rowTracks = ['auto'];
 const rowOfBooth = {};
 const crossAisleRows = [];
 for (let no = 10; no >= 1; no -= 1) {
-  rowTracks.push('minmax(72px, auto)');
+  rowTracks.push('minmax(48px, auto)');
   rowOfBooth[no] = rowTracks.length;
   if (CROSS_AISLE_BELOW.includes(no)) {
-    rowTracks.push('30px');
+    rowTracks.push('24px');
     crossAisleRows.push(rowTracks.length);
   }
 }
 const firstBoothRow = 2;
 const lastBoothRow = rowTracks.length;
-// 区画の下: 屋外ブース(スマホのみ使う行)・出入口・国道・道の駅
-rowTracks.push('auto', 'auto', '50px', '54px');
-const outdoorStripRow = lastBoothRow + 1;
-const accessRow = lastBoothRow + 2;
-const roadRow = lastBoothRow + 3;
-const stationRow = lastBoothRow + 4;
+// 区画の下: 1番の下の余白(B-1と同じ高さ)・屋外ブース(スマホのみ使う行)・出入口・国道・道の駅
+rowTracks.push('auto', 'auto', 'auto', '44px', '44px');
+const spacerRow = lastBoothRow + 1;
+const outdoorStripRow = lastBoothRow + 2;
+const accessRow = lastBoothRow + 3;
+const roadRow = lastBoothRow + 4;
+const stationRow = lastBoothRow + 5;
 map.style.gridTemplateRows = rowTracks.join(' ');
 map.style.setProperty('--outdoor-desktop-rows', `${rowOfBooth[2]} / ${lastBoothRow + 1}`);
 map.style.setProperty('--outdoor-mobile-row', outdoorStripRow);
@@ -230,6 +231,13 @@ ZONES.forEach((zone) => {
   } else {
     map.appendChild(place(el('div', `zone-label zone-${zone.id}`, zone.label), column, 1));
     descending.forEach((booth) => map.appendChild(place(boothNode(zone, booth), column, rowOfBooth[booth.no])));
+    if (zone.id === 'b') {
+      // A-1・B-1・C-1の下の余白。B-1の見えない複製を置いて、同じ高さを確保する
+      const spacer = place(boothNode(zone, zone.booths.find((b) => b.no === 1)), column, spacerRow);
+      spacer.classList.add('map-spacer');
+      spacer.setAttribute('aria-hidden', 'true');
+      map.appendChild(spacer);
+    }
   }
 
   const card = el('div', `zone-card zone-${zone.id}`);
