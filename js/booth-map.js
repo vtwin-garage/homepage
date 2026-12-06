@@ -3,13 +3,34 @@ const ZONES = [
     id: 'a',
     label: 'A区画',
     booths: [
-      { no: 1, vendors: [{ name: 'ちえみん', item: '占い', day: '20' }] },
-      { no: 2, vendors: [{ name: 'カイロプラクティック', item: '', day: '20' }] },
-      { no: 3, vendors: [{ name: '0922', item: 'イラスト・ジブラス', day: '20' }] },
-      { no: 4, vendors: [{ name: '陰陽五行', item: 'バランス占い・耳つぼ・アクセサリー', day: '20' }] },
-      { no: 5, vendors: [{ name: 'カワサキ', item: '', day: '20' }] },
-      { no: 6, vendors: [{ name: 'はちみつ', item: '酵母パン屋', day: '20' }] },
-      { no: 7, vendors: [{ name: '浦てん', item: 'フリマ', day: '20' }] },
+      { no: 1, vendors: [
+        { name: 'フリマ', item: '', day: '19' },
+        { name: 'ちえみん', item: '占い', day: '20' },
+      ] },
+      { no: 2, vendors: [
+        { name: 'フリマ', item: '', day: '19' },
+        { name: 'カイロプラクティック', item: '', day: '20' },
+      ] },
+      { no: 3, vendors: [
+        { name: 'フリマ', item: '', day: '19' },
+        { name: '0922', item: 'イラスト・ジブラス', day: '20' },
+      ] },
+      { no: 4, vendors: [
+        { name: 'フリマ', item: '', day: '19' },
+        { name: '陰陽五行', item: 'バランス占い・耳つぼ・アクセサリー', day: '20' },
+      ] },
+      { no: 5, vendors: [
+        { name: 'フリマ', item: '', day: '19' },
+        { name: 'カワサキ', item: '', day: '20' },
+      ] },
+      { no: 6, vendors: [
+        { name: 'フリマ', item: '', day: '19' },
+        { name: 'はちみつ', item: '酵母パン屋', day: '20' },
+      ] },
+      { no: 7, vendors: [
+        { name: 'フリマ', item: '', day: '19' },
+        { name: '浦てん', item: 'フリマ', day: '20' },
+      ] },
       { no: 8, vendors: [
         { name: '浄徳', item: '古着・雑貨', day: '19' },
         { name: '嶋', item: '古本・レコード', day: '20' },
