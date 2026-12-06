@@ -212,20 +212,46 @@
 }
 .map-parking-label { background: #f3f3f3; padding: 6px 14px; border-radius: 8px; }
 
-.map-gate {
-  align-self: end;
-  justify-self: center;
-  padding: 3px 12px;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 900;
-  white-space: nowrap;
-}
-.map-gate {
+/* 出入口: 赤い看板+下向きの三角で、国道の切れ目(赤白しま)とつなげて見せる */
+.map-gate,
+.map-road-gate {
   grid-column: 5;
   justify-self: end;
-  background: var(--color-text);
+  width: 128px;
+  margin-right: 118px; /* 右端の「松阪市街 →」の手前 */
+  position: relative;
+  z-index: 2;
+}
+.map-gate {
+  align-self: end;
+  margin-bottom: 4px;
+  padding: 6px 0;
+  border-radius: 10px;
+  background: #d62828;
   color: #fff;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+}
+.map-gate::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -11px;
+  transform: translateX(-50%);
+  border: 9px solid transparent;
+  border-top: 9px solid #d62828;
+  border-bottom: 0;
+}
+.map-road-gate {
+  align-self: stretch;
+  border-radius: 4px;
+  background: repeating-linear-gradient(90deg, #d62828 0 12px, #fff 12px 24px);
+  opacity: 0.9;
 }
 
 .map-road {

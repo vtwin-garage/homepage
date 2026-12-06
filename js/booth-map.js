@@ -197,7 +197,7 @@ const parking = el('div', 'map-parking');
 parking.appendChild(el('span', 'map-parking-label', '駐車場'));
 map.appendChild(parking);
 
-const gate = el('div', 'map-gate', '出入口 ↓');
+const gate = el('div', 'map-gate', '出入口');
 gate.style.gridRow = accessRow;
 map.appendChild(gate);
 
@@ -206,6 +206,11 @@ road.appendChild(el('span', 'road-dir', '← 至 奈良'));
 road.appendChild(el('span', 'road-name', '国道166号線'));
 road.appendChild(el('span', 'road-dir', '松阪市街 →'));
 map.appendChild(road);
+// 国道上の出入口の位置(赤白しま)。上の「出入口」看板と同じ列・同じ幅でそろえる
+const roadGate = el('div', 'map-road-gate');
+roadGate.style.gridRow = roadRow;
+roadGate.setAttribute('aria-hidden', 'true');
+map.appendChild(roadGate);
 const station = place(el('div', 'map-station'), '1 / -1', stationRow);
 station.appendChild(el('span', 'station-name', '道の駅飯高駅(国道の向かい側)'));
 map.appendChild(station);
