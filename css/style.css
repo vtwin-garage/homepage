@@ -180,6 +180,7 @@ h1, h2, h3, h4,
 .hero-photo.slot-5 { --size: 175px; left: calc(50% + 400px); top: 37%; }
 .hero-photo.slot-6 { --size: 150px; left: calc(50% + 470px); top: 70%; }
 .hero-photo.slot-7 { --size: 110px; right: calc(50% + 570px); top: 24%; }
+.hero-photo.slot-8 { --size: 120px; left: calc(50% + 590px); top: 22%; }
 /* スマホ・タブレット: ロゴの左右に小さく2枚ずつ */
 @media (max-width: 1100px) {
   .hero-photo { border-width: 4px; border-radius: 6px; }
@@ -189,7 +190,8 @@ h1, h2, h3, h4,
   .hero-photo.slot-5 { --size: min(76px, 17vw); right: 5%; left: auto; top: 240px; }
   .hero-photo.slot-3,
   .hero-photo.slot-6,
-  .hero-photo.slot-7 { display: none; }
+  .hero-photo.slot-7,
+  .hero-photo.slot-8 { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-photo { animation: hero-photo-in 0.6s ease-out both; }
