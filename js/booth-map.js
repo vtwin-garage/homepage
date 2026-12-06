@@ -184,8 +184,8 @@ const stationRow = lastBoothRow + 4;
 map.style.gridTemplateRows = rowTracks.join(' ');
 // 屋外ブースはC-1より一段下(1番の下の余白の高さ)に下端をそろえる
 map.style.setProperty('--outdoor-rows', `${rowOfBooth[1]} / ${spacerRow + 1}`);
-// 駐車場はB-6の高さまで。その下〜国道までは何も置かない空きスペース(屋外ブースは国道寄り)
-map.style.setProperty('--parking-rows', `${firstBoothRow} / ${rowOfBooth[6] + 1}`);
+// 駐車場はC-3の高さまで。その下〜国道までは何も置かない空きスペース(屋外ブースは国道寄り)
+map.style.setProperty('--parking-rows', `${firstBoothRow} / ${rowOfBooth[3] + 1}`);
 
 const aisle = place(el('div', 'map-aisle map-aisle-main', '通路'), 2, `${firstBoothRow} / ${lastBoothRow + 1}`);
 map.appendChild(aisle);
