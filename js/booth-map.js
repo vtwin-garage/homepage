@@ -175,16 +175,15 @@ for (let no = 10; no >= 1; no -= 1) {
 }
 const firstBoothRow = 2;
 const lastBoothRow = rowTracks.length;
-// 区画の下: 1番の下の余白(B-1と同じ高さ)・屋外ブース(スマホのみ使う行)・出入口・国道・道の駅
-rowTracks.push('auto', 'auto', 'auto', '44px', '44px');
+// 区画の下: 1番の下の余白(B-1と同じ高さ)・出入口・国道・道の駅
+rowTracks.push('auto', 'auto', '44px', '44px');
 const spacerRow = lastBoothRow + 1;
-const outdoorStripRow = lastBoothRow + 2;
-const accessRow = lastBoothRow + 3;
-const roadRow = lastBoothRow + 4;
-const stationRow = lastBoothRow + 5;
+const accessRow = lastBoothRow + 2;
+const roadRow = lastBoothRow + 3;
+const stationRow = lastBoothRow + 4;
 map.style.gridTemplateRows = rowTracks.join(' ');
-map.style.setProperty('--outdoor-desktop-rows', `${rowOfBooth[2]} / ${lastBoothRow + 1}`);
-map.style.setProperty('--outdoor-mobile-row', outdoorStripRow);
+// 屋外ブースはC-1より一段下(1番の下の余白の高さ)に下端をそろえる
+map.style.setProperty('--outdoor-rows', `${rowOfBooth[1]} / ${spacerRow + 1}`);
 // 駐車場はB-6の高さまで。その下〜国道までは何も置かない空きスペース(屋外ブースは国道寄り)
 map.style.setProperty('--parking-rows', `${firstBoothRow} / ${rowOfBooth[6] + 1}`);
 
@@ -215,7 +214,7 @@ ZONES.forEach((zone) => {
   const column = ZONE_COLUMN[zone.id];
   const descending = [...zone.booths].sort((x, y) => y.no - x.no);
   if (zone.id === 'outdoor') {
-    // 屋外ブースは国道のそば(C区画の右下)。スマホではCSSで国道のすぐ上の横並びに移す
+    // 屋外ブースは国道のそば(C区画の右下)に横並び
     const outdoor = el('div', 'map-outdoor');
     outdoor.appendChild(el('span', 'map-outdoor-label', zone.label));
     const outdoorRow = el('div', 'map-outdoor-row');
@@ -260,3 +259,20 @@ ZONES.forEach((zone) => {
   card.appendChild(ul);
   lists.appendChild(card);
 });
+
+// 画面がせまいときもPC版と同じ配置で見せるため、760px幅で組んだ配置図を画面幅に合わせて縮小する
+const MAP_DESIGN_WIDTH = 760;
+function fitMap() {
+  const frame = map.parentElement;
+  const style = getComputedStyle(frame);
+  const available = frame.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  if (available < MAP_DESIGN_WIDTH) {
+    map.style.width = `${MAP_DESIGN_WIDTH}px`;
+    map.style.zoom = available / MAP_DESIGN_WIDTH;
+  } else {
+    map.style.width = '';
+    map.style.zoom = '';
+  }
+}
+fitMap();
+window.addEventListener('resize', fitMap);

@@ -56,7 +56,7 @@
 }
 .booth-map {
   display: grid;
-  grid-template-columns: 1fr 34px 1fr 1fr minmax(330px, 1.5fr);
+  grid-template-columns: 1fr 34px 1fr 1fr minmax(250px, 1.5fr);
   gap: 6px;
   max-width: 1080px;
   margin: 0 auto;
@@ -153,11 +153,11 @@
 
 .map-outdoor {
   grid-column: 5;
-  grid-row: var(--outdoor-desktop-rows);
+  grid-row: var(--outdoor-rows);
   align-self: end;
   position: relative;
   z-index: 1;
-  margin: 0 10px 10px;
+  margin: 0 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -202,10 +202,11 @@
 .map-parking {
   grid-column: 5;
   grid-row: var(--parking-rows);
-  margin: 0 6px;
+  /* 6区画分の幅のうち、左2区画分は空けておく */
+  margin: 0 6px 0 calc((100% - 12px) / 3 + 6px);
   border: 2px dashed #b9b9b9;
   border-radius: 28px;
-  background: repeating-linear-gradient(90deg, #f3f3f3 0 56px, #fff 56px 60px);
+  background: repeating-linear-gradient(90deg, #f3f3f3 0 calc(25% - 4px), #fff calc(25% - 4px) 25%);
   color: #9a9a9a;
   font-size: 1.3rem;
 }
@@ -317,7 +318,8 @@
 .map-note { text-align: center; font-size: 0.9rem; color: var(--color-text-light); }
 .map-back { text-align: center; margin-top: 24px; }
 
-/* スマホでは駐車場を細い縦帯にし、屋外ブースは国道のすぐ上に横並びで置く */
+/* 画面がせまいときも配置はPC版と同じ。JSが配置図を760px幅で組み、画面幅に合わせて縮小する */
+.map-zoom-hint { display: none; }
 @media (max-width: 760px) {
   .booth-map-page { padding: 16px 12px 50px; }
   .booth-map-page .section-title { font-size: 1.25rem; }
@@ -325,56 +327,11 @@
   .map-legend { gap: 4px 10px; font-size: 0.76rem; margin-bottom: 8px; }
   .zone-dot { width: 12px; height: 12px; }
   .map-frame { padding: 6px; }
-  /* スマホの配置図では品目を省略(下の区画別リストに表示) */
-  .booth-map .vendor-item { display: none; }
-  .booth-map {
-    grid-template-columns: 1fr 20px 1fr 1fr 30px;
-    gap: 4px;
+  .map-zoom-hint {
+    display: block;
+    margin: 0 0 6px;
+    text-align: center;
+    font-size: 0.76rem;
+    color: var(--color-text-light);
   }
-  .map-warehouse,
-  .map-parking {
-    writing-mode: vertical-rl;
-    text-orientation: upright;
-    letter-spacing: 0.1em;
-    padding: 6px 0;
-  }
-  .map-warehouse { font-size: 0.72rem; border-radius: 6px; }
-  .map-parking {
-    font-size: 0.8rem;
-    background: repeating-linear-gradient(0deg, #f3f3f3 0 40px, #fff 40px 43px);
-    border-width: 1.5px;
-    border-radius: 12px;
-    margin: 0;
-  }
-  .map-parking-label { padding: 8px 2px; }
-  .map-gate { font-size: 0.7rem; padding: 2px 8px; }
-  .map-gate { grid-column: 4 / 6; }
-  .map-road { padding: 0 4px; gap: 4px; }
-  .road-dir { font-size: 0.64rem; padding: 2px 3px; }
-  .zone-label { font-size: 0.85rem; letter-spacing: 0; padding: 6px 2px; }
-  .zone-strip { gap: 4px; }
-  .booth {
-    padding: 4px;
-    gap: 2px;
-    font-size: 0.72rem;
-    border-width: 1.5px;
-    border-radius: 8px;
-  }
-  .booth-no { font-size: 0.76rem; }
-  .vendor-item { font-size: 0.66rem; }
-  .day-chip { font-size: 0.62rem; padding: 0 5px; }
-  .map-aisle { font-size: 0.72rem; }
-  .map-aisle-main { letter-spacing: 0.8em; }
-  .map-outdoor {
-    grid-column: 1 / -1;
-    grid-row: var(--outdoor-mobile-row);
-    padding: 8px;
-    gap: 6px;
-    margin: 4px 0 0;
-  }
-  .map-outdoor-label { font-size: 0.85rem; }
-  .map-outdoor-row { gap: 4px; }
-  .map-outdoor-row .booth { border-radius: 12px; }
-  .road-name { font-size: 0.82rem; letter-spacing: 0.04em; padding: 2px 4px; }
-  .station-name { font-size: 0.9rem; }
 }
