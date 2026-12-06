@@ -37,7 +37,7 @@ const ZONES = [
         { name: 'フリマ', item: '', day: '20' },
       ] },
       { no: 9, vendors: [{ name: 'フリマ', item: '', day: 'both' }] },
-      { no: 10, vendors: [{ name: 'fortuelove', item: '占い・水引アクセサリー', day: 'both' }] },
+      { no: 10, vendors: [{ name: 'fortuelove ラム', item: '占い・水引アクセサリー', day: 'both' }] },
     ],
   },
   {
